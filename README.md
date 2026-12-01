@@ -2,7 +2,7 @@
 
 Resume-to-job match analyzer. Paste a resume and a job description to get a match score, a skill gap analysis, and prioritized next steps. The analysis is explainable: every number comes from a documented algorithm, not a black box.
 
-**Live demo:** https://YOUR-APP.vercel.app
+**Live demo:** https://careerlens-orpin.vercel.app/
 
 ## Features
 
