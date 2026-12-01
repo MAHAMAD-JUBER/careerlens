@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareerLens
 
-## Getting Started
+Resume-to-job match analyzer. Paste a resume and a job description to get a match score, a skill gap analysis, and prioritized next steps. The analysis is explainable: every number comes from a documented algorithm, not a black box.
 
-First, run the development server:
+**Live demo:** https://YOUR-APP.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- Skill extraction from both texts using a dictionary of about 110 skills with aliases ("JS", "Node", "k8s")
+- Match score from 0 to 100 = 70% weighted skill coverage + 30% TF-IDF cosine similarity, with the breakdown shown
+- Matched, missing and extra skills, with missing skills ranked by how often the job mentions them
+- Coverage-by-category chart
+- Rule-based recommendations with priorities
+- Analysis history saved in the browser (localStorage), with view and delete
+- Report download (Markdown) and print to PDF
+- Input validation on the client and the server, loading and empty states, toasts, responsive layout
+
+## How the score works
+
+```
+skillCoverage = weighted matched skills / weighted skills the job requires
+                (weight = number of job mentions, capped at 3)
+score         = 0.7 x skillCoverage + 0.3 x tfidfCosine(resume, job)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Skills are found with whole-word regular expressions, matching the longest alias first and masking matched text so "Tailwind CSS" is not also counted as "CSS". Text similarity uses TF-IDF vectors and cosine similarity, implemented from scratch with no NLP libraries.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js (App Router), React, TypeScript, Tailwind CSS, Recharts, Lucide icons, Sonner. Backend: a Next.js API route (`POST /api/analyze`). Hosting: Vercel.
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/app/            pages (landing, analyze, history) and the API route
+src/components/     UI components (score ring, chart, chips, dashboard)
+src/lib/            skills dictionary, NLP engine, scoring, storage, report
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Run locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm install
+npm run dev
+```
 
-## Deploy on Vercel
+Open http://localhost:3000. No environment variables are needed.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Limitations
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Only skills in the built-in dictionary are detected, so the score is guidance, not a verdict.
+- Matching is keyword-based. It does not understand context, seniority or synonyms outside the alias list.
+- Text similarity between two documents is a weak signal, which is why it carries only 30% of the score.
+- History is stored in the browser only, so it is not shared across devices.
+
+## Future improvements
+
+- PDF resume upload
+- LLM-powered suggestions with the current engine as fallback
+- User accounts and MongoDB storage
+- Larger skill dictionary and embeddings-based similarity
