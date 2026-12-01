@@ -1,0 +1,120 @@
+import type { Category, Skill } from "./types";
+
+// Helper: builds a Skill. The lowercase name is always included as an alias.
+const s = (name: string, category: Category, ...aliases: string[]): Skill => ({
+  name,
+  category,
+  aliases: [name.toLowerCase(), ...aliases],
+});
+
+export const SKILLS: Skill[] = [
+  // Languages
+  s("JavaScript", "Languages", "js", "ecmascript", "es6"),
+  s("TypeScript", "Languages", "ts"),
+  s("Python", "Languages"),
+  s("Java", "Languages"),
+  s("C++", "Languages", "cpp"),
+  s("C#", "Languages", "csharp"),
+  s("C", "Languages", "c programming", "c language"),
+  s("Go", "Languages", "golang"),
+  s("Rust", "Languages"),
+  s("PHP", "Languages"),
+  s("Ruby", "Languages"),
+  s("Kotlin", "Languages"),
+  s("Swift", "Languages"),
+  s("SQL", "Languages"),
+  s("Bash", "Languages", "shell scripting"),
+
+  // Frontend
+  s("HTML", "Frontend", "html5"),
+  s("CSS", "Frontend", "css3"),
+  s("React", "Frontend", "react.js", "reactjs"),
+  s("Next.js", "Frontend", "nextjs", "next js"),
+  s("Redux", "Frontend", "redux toolkit", "rtk"),
+  s("Vue.js", "Frontend", "vue", "vuejs"),
+  s("Angular", "Frontend"),
+  s("Tailwind CSS", "Frontend", "tailwind"),
+  s("Bootstrap", "Frontend"),
+  s("Sass", "Frontend", "scss"),
+  s("Responsive Design", "Frontend", "responsive", "mobile-first"),
+  s("Accessibility", "Frontend", "a11y", "wcag"),
+  s("Figma", "Frontend"),
+  s("Vite", "Frontend"),
+  s("Webpack", "Frontend"),
+  s("jQuery", "Frontend"),
+
+  // Backend
+  s("Node.js", "Backend", "node", "nodejs", "node js"),
+  s("Express", "Backend", "express.js", "expressjs"),
+  s("REST API", "Backend", "restful", "restful api"),
+  s("GraphQL", "Backend"),
+  s("Django", "Backend"),
+  s("Flask", "Backend"),
+  s("FastAPI", "Backend"),
+  s("Spring Boot", "Backend", "spring"),
+  s(".NET", "Backend", "dotnet", "asp.net"),
+  s("Microservices", "Backend", "microservice"),
+  s("Authentication", "Backend", "auth", "jwt", "oauth"),
+  s("WebSockets", "Backend", "websocket"),
+
+  // Databases
+  s("MongoDB", "Databases", "mongo"),
+  s("PostgreSQL", "Databases", "postgres"),
+  s("MySQL", "Databases"),
+  s("SQLite", "Databases"),
+  s("Redis", "Databases"),
+  s("Firebase", "Databases"),
+  s("Supabase", "Databases"),
+  s("Prisma", "Databases"),
+  s("Database Design", "Databases", "schema design", "data modeling"),
+
+  // Cloud & DevOps
+  s("AWS", "Cloud & DevOps", "amazon web services"),
+  s("Azure", "Cloud & DevOps"),
+  s("Google Cloud", "Cloud & DevOps", "gcp"),
+  s("Docker", "Cloud & DevOps"),
+  s("Kubernetes", "Cloud & DevOps", "k8s"),
+  s("CI/CD", "Cloud & DevOps", "ci cd", "continuous integration", "continuous delivery", "github actions", "jenkins"),
+  s("Vercel", "Cloud & DevOps"),
+  s("Netlify", "Cloud & DevOps"),
+  s("Linux", "Cloud & DevOps"),
+  s("Terraform", "Cloud & DevOps"),
+  s("Nginx", "Cloud & DevOps"),
+
+  // AI / ML
+  s("Machine Learning", "AI/ML", "ml"),
+  s("Deep Learning", "AI/ML"),
+  s("NLP", "AI/ML", "natural language processing"),
+  s("Artificial Intelligence", "AI/ML", "ai"),
+  s("LLMs", "AI/ML", "llm", "large language model"),
+  s("TensorFlow", "AI/ML"),
+  s("PyTorch", "AI/ML"),
+  s("Scikit-learn", "AI/ML", "sklearn", "scikit learn"),
+  s("Pandas", "AI/ML"),
+  s("NumPy", "AI/ML"),
+  s("Data Analysis", "AI/ML", "data analytics"),
+  s("Computer Vision", "AI/ML"),
+  s("Prompt Engineering", "AI/ML"),
+  s("RAG", "AI/ML", "retrieval augmented generation"),
+
+  // Tools & Practices
+  s("Git", "Tools & Practices"),
+  s("GitHub", "Tools & Practices"),
+  s("GitLab", "Tools & Practices"),
+  s("Version Control", "Tools & Practices"),
+  s("Jira", "Tools & Practices"),
+  s("Agile", "Tools & Practices", "scrum", "kanban"),
+  s("Unit Testing", "Tools & Practices", "unit test", "tdd", "test-driven development"),
+  s("Jest", "Tools & Practices", "vitest"),
+  s("End-to-End Testing", "Tools & Practices", "e2e", "cypress", "playwright", "selenium"),
+  s("Data Structures & Algorithms", "Tools & Practices", "data structures and algorithms", "data structures", "data structure", "dsa", "algorithms", "algorithm"),
+  s("Object-Oriented Programming", "Tools & Practices", "oop", "object oriented"),
+  s("System Design", "Tools & Practices"),
+  s("Postman", "Tools & Practices"),
+
+  // Soft skills
+  s("Communication", "Soft Skills", "communicate"),
+  s("Teamwork", "Soft Skills", "collaboration", "collaborate", "team player"),
+  s("Problem Solving", "Soft Skills", "problem-solving"),
+  s("Leadership", "Soft Skills", "mentoring"),
+];
