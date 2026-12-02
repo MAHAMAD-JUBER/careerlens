@@ -6,7 +6,7 @@ Resume-to-job match analyzer. Paste a resume and a job description to get a matc
 
 ## Features
 
-- Skill extraction from both texts using a dictionary of about 110 skills with aliases ("JS", "Node", "k8s")
+- Skill extraction from both texts using a dictionary of 94 skills with aliases ("JS", "Node", "k8s")
 - Match score from 0 to 100 = 70% weighted skill coverage + 30% TF-IDF cosine similarity, with the breakdown shown
 - Matched, missing and extra skills, with missing skills ranked by how often the job mentions them
 - Coverage-by-category chart
